@@ -35,7 +35,8 @@ full SHA and individual source hashes. Search uses the generated guide bodies.
 ## Version policy
 
 The stable guides were checked against published nib_motion **0.3.5**. Version
-**0.3.6** is also published. Documentation corrections for 0.3.5 can retain
+**0.3.7** is published, and **0.4.0** is a release candidate for Flutter 3.50.
+Documentation corrections for 0.3.5 can retain
 that stable target. New APIs require an explicitly reviewed `next` source and
 matching consumer contract; production rejects a `next` channel.
 

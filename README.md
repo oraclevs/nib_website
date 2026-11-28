@@ -22,7 +22,7 @@ flutter build web
 python3 -m http.server 8123 --directory build/web
 ```
 
-Use Flutter 3.47.8 / Dart 3.13.7. Follow [documentation delivery](docs/DOCS_SYNC.md) for the pinned sibling checkouts. The website resolves Nib packages from those repositories. Its Motion guides and implementation checks still target the published 0.3.5 archive. NibMotion 0.3.6 is also published; update the release contract and verify its archive before treating the guides as 0.3.6 examples. GenUI remains unpublished. Production deployment requires owner approval.
+Use Flutter 3.47.8 / Dart 3.13.7 for the currently pinned site build. Follow [documentation delivery](docs/DOCS_SYNC.md) for the pinned sibling checkouts. The website resolves Nib packages from those repositories. Its Motion guides and implementation checks still target the published 0.3.5 archive. NibMotion 0.3.7 is published, and 0.4.0 is being prepared for Flutter 3.50. Update the release contract and verify the new archive before treating the guides as 0.4.0 examples. GenUI remains unpublished. Production deployment requires owner approval.
 
 ## Checks
 
