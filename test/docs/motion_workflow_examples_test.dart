@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_ember_living/content/motion_capabilities.dart';
+import 'package:nib_ember_living/content/motion_guides.dart';
 import 'package:nib_ember_living/content/site_content.dart';
 import 'package:nib_ember_living/docs/examples/motion_workflow_examples.dart';
 import 'package:nib_motion/nib_motion.dart';
@@ -19,9 +20,8 @@ void main() {
         }
       }
       expect(SiteContent.articlesFor('motion'), hasLength(35));
-      expect(motionPublishedVersion, '0.3.5');
-      expect(motionLatestVersion, '0.3.6');
-      expect(motionReleaseNote, contains('0.3.6 is published'));
+      expect(motionDocsVersion, '0.4.0');
+      expect(motionReleaseNote, contains('nib_motion 0.4.0'));
     },
   );
 

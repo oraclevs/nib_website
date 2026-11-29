@@ -332,7 +332,7 @@ const glassComponentGuide = ComponentGuide(
       id: 'setup',
       heading: 'Build a small water surface',
       paragraphs: [
-        'Import nib_components for NibWaterGlass and nib_motion for its controller, configuration and drop values. Declare both dependencies when you import both packages. The new APIs are in the local working candidate; version labels alone do not establish hosted availability. Use the candidate source and dependency instructions from the Water Lab report until publication is separately approved.',
+        'Import nib_components for NibWaterGlass and nib_motion for its controller, configuration and drop values. Declare both dependencies when you import both packages. NibComponents 0.3.0 uses the water API in nib_motion 0.4.0.',
         'Give the scene a finite size. Coordinates and radii belong to that local box, in logical pixels. Create the controller once, pass it to one material surface, then dispose it when its owner leaves. The widget drives controller.advance through its ticker; do not drive the same controller from another ticker as well.',
         'The small program below runs on its own. The full Copy example action includes the exact Water Lab implementation, selected settings, local artwork and theme. It copies the starting configuration, not the current wave frame or an arbitrary dragged position.',
       ],
@@ -614,7 +614,7 @@ const glassComponentGuide = ComponentGuide(
       heading: 'Legacy glass: Set up a bounded surface',
       paragraphs: [
         'Import package:nib_components/nib_components.dart for NibLiquidGlass and glassLightFromPointer. Import package:nib_motion/nib_motion.dart when you use NibGlass diagnostics or provide a NibTransition yourself. If your app imports nib_motion directly, declare it as a direct dependency as well.',
-        'This site runs the local nib_components 0.2.2 candidate with the local nib_motion 0.3.4 candidate. These version labels do not establish that the same candidate is published. The complete exported example includes its tested theme and configuration; resolve the package sources described by the export instructions.',
+        'This example uses nib_components 0.3.0 with nib_motion 0.4.0. The complete exported example includes its tested theme and configuration; resolve the package sources described by the export instructions.',
         'Give the surface finite constraints. The example below fixes its scene and glass dimensions; in a responsive layout, cap the glass width from LayoutBuilder constraints. The shader asset is provided by nib_motion at packages/nib_motion/lib/shaders/liquid_glass.frag. A missing or unsupported shader uses the fallback.',
       ],
       code: _minimalGlassCode,
@@ -837,7 +837,7 @@ const glassComponentGuide = ComponentGuide(
   ],
 );
 
-const _minimalGlassCode = '''import 'package:flutter/material.dart';
+const _minimalGlassCode = '''import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 class MinimalGlass extends StatelessWidget {
@@ -873,7 +873,7 @@ class MinimalGlass extends StatelessWidget {
   }
 }''';
 
-const _minimalWaterCode = """import 'package:flutter/material.dart';
+const _minimalWaterCode = """import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart';
 

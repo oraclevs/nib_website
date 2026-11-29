@@ -3,7 +3,7 @@
 const minimalGenUiExample =
     r'''// Requires the local unpublished nib_genui packages used by this guide.
 // Local fixture only. No backend or AI request is made.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_genui/nib_genui.dart';
 
 void main() => runApp(const MaterialApp(home: Scaffold(

@@ -2,7 +2,7 @@ import '../recipes/recipe_catalog.dart';
 import '../recipes/recipe_export.dart';
 import '../recipes/recipe_tuning.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../docs/doc_example_catalog.dart';

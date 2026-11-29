@@ -55,7 +55,7 @@ void main() {
       componentGuides.length,
     );
     final content = {
-      'motionVersion': motionPublishedVersion,
+      'motionVersion': motionDocsVersion,
       'motionDocsSource': {
         'commit': motionDocsCommit,
         'version': motionDocsVersion,

@@ -139,7 +139,7 @@ void main() {
     ).join('\n');
     final launchers = List.generate(index, (i) => 'sample$i.main').join(', ');
     File('${folder.path}/consumer_test.dart').writeAsStringSync("""
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 $imports
 void main() {

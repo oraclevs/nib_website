@@ -12,6 +12,7 @@ import 'bottom_navigation_export_contracts.dart';
 import 'overlay_export_contracts.dart';
 import 'layout_export_contracts.dart';
 import 'selection_export_contracts.dart';
+import '../support/package_roots.dart';
 
 const _escapingText = r'''$5 \ path "quoted" 'single'
 ${literal} ✓''';
@@ -60,9 +61,11 @@ void main() {
         path: File('${project.path}/$path').readAsStringSync(),
     };
     final dependencyPaths = <String>[];
-    const packages = {
-      'nib_motion': 'MotionNib/motion',
-      'nib_components': 'ComponetsNib/nib_components',
+    final packages = {
+      'nib_motion': resolvedPackageRoot('nib_motion')
+          .substring(root.path.length + 1),
+      'nib_components': resolvedPackageRoot('nib_components')
+          .substring(root.path.length + 1),
     };
     for (final path in packages.values) {
       dependencyPaths.add('$path/pubspec.yaml');
@@ -215,6 +218,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   nib_motion:
     path: candidate_packages/nib_motion
   nib_components:
@@ -436,7 +440,7 @@ String _consumerTests(List<_ComponentExportCase> cases) {
   final out = StringBuffer('''
 import 'dart:convert';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

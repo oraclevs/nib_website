@@ -11,7 +11,7 @@ The production website is the Flutter app in `WebsiteEmberLiving`, replacing the
 
 ## Rebuild
 
-Run from this directory. The local Nib dependencies in `pubspec.yaml` must be present. The current build SDK is Flutter 3.47.8 / Dart 3.13.7. The build script needs Python 3 and Pillow; Pillow is a build tool, not a website dependency.
+Run from this directory. The local Nib dependencies in `pubspec.yaml` must be present. The build SDK is Flutter 3.50.0 / Dart 3.14.0. The build script needs Python 3 and Pillow; Pillow is a build tool, not a website dependency.
 
 ```bash
 tool/check_docs.sh

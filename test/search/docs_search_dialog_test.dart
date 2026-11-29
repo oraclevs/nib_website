@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_ember_living/search/docs_search_dialog.dart';
@@ -247,7 +247,7 @@ void main() {
       tester.getSize(find.byKey(const ValueKey('site-navigation'))).width,
       345,
     );
-    await tester.tap(find.byTooltip('Open navigation'));
+    await tester.tap(find.byIcon(Icons.menu));
     await tester.pump();
     expect(find.text('Docs'), findsOneWidget);
     await tester.tap(find.text('Docs'));

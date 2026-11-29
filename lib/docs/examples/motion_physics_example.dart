@@ -1,6 +1,6 @@
 import '../../components/component_toggle.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 /// Direct solver ownership: the State owns both the solver and MotionValue.

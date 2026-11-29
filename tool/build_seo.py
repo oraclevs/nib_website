@@ -201,6 +201,9 @@ def main():
     provenance = json.loads((ROOT/'assets/reference/motion_docs_source.json').read_text())
     if production and provenance['channel'] != 'stable':
         raise RuntimeError('Next documentation cannot be deployed as stable production')
+    contract = json.loads((ROOT / 'tool/motion_release_contract.json').read_text())
+    if production and not contract.get('archive_sha256'):
+        raise RuntimeError('Production requires a verified nib_motion archive hash')
     data = json.loads((ROOT/'build/seo/content.json').read_text())
     output = ROOT/args.output
     if output.exists():

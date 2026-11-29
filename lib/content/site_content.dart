@@ -6,8 +6,7 @@ import 'ecosystem_guides.dart';
 
 /// Source-grounded content shared by package navigation, docs and site search.
 ///
-/// Guides describe the current local public APIs. Local candidate behavior
-/// remains distinct from the published package versions.
+/// Guides describe the source versions recorded in the documentation lock.
 class PackageInfo {
   const PackageInfo({
     required this.id,
@@ -241,8 +240,8 @@ abstract final class SiteContent {
       name: 'NibMotion',
       role: '01 / INTERACTION LAYER',
       tagline: 'One motion model. From a press to a whole interface.',
-      description: 'NibMotion connects state, motion values and interruptible drivers across gestures, layout, scroll, timelines and visual effects. Start with a target on one Flutter widget; use the same model as the interaction grows. It depends only on the Flutter SDK.',
-      status: 'Published on pub.dev · $motionLatestVersion',
+      description: 'NibMotion connects state, motion values and interruptible drivers across gestures, layout, scroll, timelines and visual effects. Start with a target on one Flutter widget; use the same model as the interaction grows. It depends on Flutter and material_ui.',
+      status: 'NibMotion $motionDocsVersion',
       install: 'flutter pub add nib_motion',
       capabilities: [
         'Declarative motion',
@@ -260,7 +259,7 @@ abstract final class SiteContent {
       role: '02 / INTERFACE LAYER',
       tagline: 'Good controls, ready for real state.',
       description: 'Buttons, forms, overlays, navigation and data widgets built for Flutter. Motion is an actual package dependency.',
-      status: 'Available on pub.dev',
+      status: 'NibComponents 0.3.0',
       install: 'flutter pub add nib_components',
       capabilities: [
         '30+ themed widgets',

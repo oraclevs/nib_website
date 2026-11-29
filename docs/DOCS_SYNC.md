@@ -1,14 +1,14 @@
 # Documentation source and delivery
 
 The website source is [oraclevs/nib_website](https://github.com/oraclevs/nib_website),
-in the local `WebsiteEmberLiving` directory. The guide-directory link below pins the reviewed migration; use a page’s edit link for the current authoring branch. It is a Flutter application with
+in the local `WebsiteEmberLiving` directory. The guide-directory link below pins the reviewed source; use a page’s edit link for the current authoring branch. It is a Flutter application with
 static HTML and Markdown generated from the same content model. `WebsiteNib`
 is the retired Next.js source; do not deploy it.
 
 ## Edit a Motion guide once
 
 NibMotion owns the technical guides in
-[`doc/guides/`](https://github.com/oraclevs/nib_motion/tree/3b2fa67d61fb0cbaac52f56ffa9d6c01a30c6bdc/doc/guides).
+[`doc/guides/`](https://github.com/oraclevs/nib_motion/tree/0fd0d95ed65e9cf1dc70778e4878cc3cceeeded7/doc/guides).
 Its `doc/website.json` lists all 35 guides, the documentation channel, supported
 package version and runtime commit. The website-owned
 [`tool/motion_docs_routes.json`](../tool/motion_docs_routes.json) maps these files
@@ -34,18 +34,16 @@ full SHA and individual source hashes. Search uses the generated guide bodies.
 
 ## Version policy
 
-The stable guides were checked against published nib_motion **0.3.5**. Version
-**0.3.7** is published, and **0.4.0** is a release candidate for Flutter 3.50.
-Documentation corrections for 0.3.5 can retain
-that stable target. New APIs require an explicitly reviewed `next` source and
-matching consumer contract; production rejects a `next` channel.
+The Motion guides target nib_motion **0.4.0** on Flutter 3.50. An unverified
+archive uses the `next` source channel; production rejects that channel. The
+channel is provenance metadata, not wording in the guides. Once the pub.dev
+archive is verified, record its SHA-256 and switch the source to `stable`.
 
-`tool/motion_release_contract.json` pins the runtime commit and SHA-256 hashes
-of all 113 implementation files from the verified pub.dev 0.3.5 archive. A
-version string alone cannot update stable docs. After publication, verify the
-new archive, review API and example changes, then update the contract, runtime
-checkout pin and package manifest together. Preview and consumer checks must
-pass before enabling that version in production.
+`tool/motion_release_contract.json` pins the 0.4.0 runtime commit and SHA-256
+hashes of all 113 implementation files. Its archive hash remains empty until
+the pub.dev archive is verified. A version string alone cannot update stable
+docs. Preview and consumer checks must pass before production; the production
+build also requires a verified archive hash.
 
 ## One delivery workflow
 
@@ -99,15 +97,14 @@ rules require PR checks without requiring an unavailable second maintainer.
 
 ## Reproduce the same import and build locally
 
-Use Flutter 3.47.8 / Dart 3.13.7, Python 3 and Pillow 11.3.0. The website SDK
-requirement does not raise the package's Flutter 3.29 minimum. Clone these
+Use Flutter 3.50.0 / Dart 3.14.0, Python 3 and Pillow 11.3.0. Clone these
 sibling sources under one parent directory:
 
 | Directory | Pinned revision |
 | --- | --- |
 | `WebsiteEmberLiving` | The website revision under review |
-| `MotionNib/motion` | `166891c762f2579e470b6bb25c564b0ac95ad407` |
-| `ComponetsNib/nib_components` | `e4719a210086d1b37a51d1b62ea9ee85c2ab5cfa` |
+| `MotionNib/motion` | `bdfb1b5ac381bc8e9adb81ab04dab345438416c5` (0.4.0 runtime) |
+| `ComponetsNib/nib_components` | `a0fa3dec10cbcb6c244877b1808b68d7535bd18d` (0.3.0 source) |
 | `GenUINib` (private, unpublished) | `806f29d8aa02d076765866145a304beaab09d26f` |
 
 From the website checkout, with Flutter and Dart on PATH:
@@ -128,16 +125,13 @@ links and anchors, public symbols, source assets, published implementation
 hashes, JS/Wasm compilation, redirects, sitemap and static content parity.
 Contextual build-method fragments still require their lesson's host.
 
-For this workstation, use the SDK in `.release-sdks/flutter-3.47.8/flutter` and
+For this workstation, use the SDK in `/home/occ/DevTools/flutter` and
 set `SEO_PYTHON` to the installed Python containing Pillow. Follow
 [DEPLOYMENT.md](../DEPLOYMENT.md) for preview upload and rollback. New sync work
 must not replace the approved November 3 production deployment without approval.
 
 ## Water API status
 
-The maintainer confirmed stable public API status for water. The pinned hosted
-0.3.5 source still contains three older class-description openings across
-Motion and Components. `generate_api_reference.dart` corrects those openings
-in the website index while preserving signatures, renderer limits and source
-hashes. Source documentation changes are in Motion's candidate and Components
-PR #3. Published archives remain immutable.
+Water APIs have been public since nib_motion 0.3.5 and remain part of 0.4.0.
+The website index is generated from its pinned Motion and Components sources.
+Renderer and device behavior still need checks on the targets an app supports.

@@ -2,7 +2,7 @@ import '../components/component_toggle.dart';
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:nib_motion/nib_motion.dart';
 
@@ -1540,10 +1540,10 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
                         ? 'Requires the local unpublished nib_genui packages. This exercise runs a local fixture.'
                         : source.contains('package:nib_components')
                         ? 'Requires nib_components and its nib_motion dependency.'
-                        : 'Requires nib_motion. This exercise uses the documented local candidate API.')
+                        : 'Requires nib_motion. This exercise uses the documented nib_motion 0.4.0 API.')
                   : recipe.id == 'spring-retarget'
-                  ? 'Requires nib_motion. The current site tests a local candidate package.'
-                  : 'Requires nib_motion and nib_components. The current site tests local candidate packages.',
+                  ? 'Requires nib_motion. This site uses nib_motion 0.4.0.'
+                  : 'Requires nib_motion and nib_components. This site uses nib_motion 0.4.0 and nib_components 0.3.0.',
               style: const TextStyle(color: Ember.muted, fontSize: 12),
             ),
             const SizedBox(height: 12),

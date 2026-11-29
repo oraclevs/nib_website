@@ -6,7 +6,7 @@ const springRetargetSourceAsset = 'lib/recipes/spring_retarget_recipe.dart';
 /// preview. Copy it beside spring_retarget_recipe.dart in a Flutter app's lib/.
 String springRetargetLauncher(SpringRetargetSettings settings) =>
     '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'spring_retarget_recipe.dart';
 

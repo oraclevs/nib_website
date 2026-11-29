@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_ember_living/components/component_support_guides.dart';
@@ -21,8 +21,7 @@ String _text(DocArticle article) => [
 
 void main() {
   final inventory = jsonDecode(
-    File('docs/evidence/2026-10-28-components/inventory.json')
-        .readAsStringSync(),
+    File('test/fixtures/component_inventory.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final families = (inventory['families'] as List)
       .map((dynamic family) => family['id'] as String)

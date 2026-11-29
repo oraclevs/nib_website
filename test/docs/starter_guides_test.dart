@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_ember_living/content/site_content.dart';
 import 'package:nib_ember_living/content/motion_guides.dart';
@@ -37,7 +37,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       expect(
         find.text(
-          'nib_motion $motionDocsVersion · $motionDocsChannel · ${motionDocsCommit.substring(0, 7)}',
+          'nib_motion $motionDocsVersion · source ${motionDocsCommit.substring(0, 7)}',
         ),
         findsOneWidget,
       );

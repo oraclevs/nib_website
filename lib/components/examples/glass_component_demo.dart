@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart';
 
@@ -747,8 +747,8 @@ class _WaterLabDemoState extends State<_WaterLabDemo> {
                 'Backend: ${status?.backend ?? 'loading'}; policy: ${settings.waterSampling}.\n'
                 'Requested quality: ${settings.waterQuality} × DPR; legacy absolute: ${settings.waterCaptureScale} px/logical px.\n'
                 'Effective: ${status?.resolution?.width ?? '?'} × ${status?.resolution?.height ?? '?'} pixels, ${status?.resolution?.effectiveScale.toStringAsFixed(2) ?? '?'} px/logical px; input ${status?.resolution?.estimatedBytes ?? 0} bytes.\n'
-                'Source: ${const String.fromEnvironment('NIB_WATER_REVISION', defaultValue: 'nib_motion 0.3.5 / nib_components 0.2.3; see Water Lab report')}.\n'
-                'Local candidate API: NibWaterGlass → NibWaterSurface. Capture and solver timings are separate; these are not frame-rate measurements.',
+                'Source: ${const String.fromEnvironment('NIB_WATER_REVISION', defaultValue: 'nib_motion 0.4.0 / nib_components 0.3.0; see Water Lab report')}.\n'
+                'NibComponents 0.3.0 API: NibWaterGlass → NibWaterSurface. Capture and solver timings are separate; these are not frame-rate measurements.',
                 style: TextStyle(
                   color: tokens.mutedForeground,
                   fontSize: 11,

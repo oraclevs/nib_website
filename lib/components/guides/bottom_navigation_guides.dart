@@ -202,7 +202,7 @@ const _navSections = [
   ),
 ];
 const _navLimits = [
-  'Composition using nib_motion 0.3.4 and nib_components 0.2.2 local candidates. It is not an additional public Components widget.',
+  'Composition using nib_motion 0.4.0 and nib_components 0.3.0. It is not an additional public Components widget.',
   'Physical Android/iOS touch, native safe areas, screen readers and GPU paths are not certified by the bounded Flutter preview.',
   'Pointer-down commits selection; cancelling a pointer does not restore the previous destination. Drag-to-select is not implemented.',
 ];

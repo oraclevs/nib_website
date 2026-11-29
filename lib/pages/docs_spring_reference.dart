@@ -8,7 +8,7 @@ import 'doc_blocks.dart';
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../ember_theme.dart';
@@ -712,7 +712,7 @@ class _SpringExampleState extends State<SpringExample> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'nib_motion $motionDocsVersion · $motionDocsChannel · ${motionDocsCommit.substring(0, 7)}',
+                  'nib_motion $motionDocsVersion · source ${motionDocsCommit.substring(0, 7)}',
                   style: const TextStyle(color: Ember.muted, fontSize: 12),
                 ),
                 TextButton.icon(

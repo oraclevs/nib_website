@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
@@ -123,8 +123,7 @@ Future<ValueChanged<ComponentSettings>> mount(
 void main() {
   test('ten guides cover public family symbols and supported setting keys', () {
     final inventory = jsonDecode(
-      File('docs/evidence/2026-10-28-components/inventory.json')
-          .readAsStringSync(),
+      File('test/fixtures/component_inventory.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     final families = {
       for (final dynamic family in inventory['families'] as List)

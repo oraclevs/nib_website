@@ -121,7 +121,7 @@ String _recipeLauncher(
         ? "import 'package:nib_motion/nib_motion.dart';"
         : '';
     return '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 $motionImport
 import '${recipe.sourceAsset.split('/').last}';
 
@@ -157,7 +157,7 @@ void main() => runApp(MaterialApp(
       ? 'null'
       : safe.secondary!.toString();
   return '''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'recipe_runtime.dart';
 import 'recipe_tuning.dart';
 
@@ -242,13 +242,13 @@ String recipeRunnableExample(
     }
     bodies.add(body.join('\n').trim());
   }
-  // material.dart exports these two libraries; avoid redundant imports.
-  if (imports.contains("import 'package:flutter/material.dart';")) {
+  // material_ui.dart exports these two libraries; avoid redundant imports.
+  if (imports.contains("import 'package:material_ui/material_ui.dart';")) {
     imports.remove("import 'package:flutter/animation.dart';");
     imports.remove("import 'package:flutter/foundation.dart';");
   }
   return '// Add nib_motion and nib_components to your Flutter app.\n'
-      '// Uses the local candidate APIs documented by this website.\n'
+      '// Uses the nib_motion 0.4.0 and nib_components 0.3.0 APIs.\n'
       '${imports.join('\n')}\n\n${bodies.join('\n\n')}\n';
 }
 

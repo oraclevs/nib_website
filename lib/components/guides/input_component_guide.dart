@@ -20,7 +20,7 @@ const inputComponentGuide = ComponentGuide(
     value: 80,
   ),
   previewHeight: 430,
-  minimalCode: '''import 'package:flutter/material.dart';
+  minimalCode: '''import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 NibInput(
@@ -161,7 +161,7 @@ if (formKey.currentState!.validate()) {
       paragraphs: [
         'For an uncontrolled field, supply initialValue once and read edits through onChanged or onSaved. The field creates and disposes its own controller. For programmatic editing or reading the current selection, create a TextEditingController in State, pass it as controller, and dispose it when that State is removed. controller and initialValue are mutually exclusive; passing both asserts.',
         'Keep the controller outside build. Replacing it on every rebuild erases the editing session and can move the cursor or cancel an input-method composition. The example only assigns controller.value when Current text changes. Changes to animation, radius, or disabled state retain the existing controller, selection, and composing range.',
-        'An external controller text change updates the field value, validation state, and footer or clear affordance. The local candidate also emits onChanged once for that text change. Moving the selection without changing text does not emit a text callback. This controller synchronization repair belongs to the current local 0.2.2 candidate; do not assume it is in an older hosted version.',
+        'An external controller text change updates the field value, validation state, and footer or clear affordance. NibComponents 0.3.0 also emits onChanged once for that text change. Moving the selection without changing text does not emit a text callback. This controller synchronization repair belongs to the current nib_components 0.3.0 source; do not assume it is in an older hosted version.',
         'Changing from an external controller to an internally owned one retains the previous editing value. Replacing one external controller with another adopts the new controller’s text and selection. The field removes its listeners when it is disposed; it does not dispose a controller or FocusNode you supplied.',
       ],
       code: '''class NameField extends StatefulWidget {
@@ -296,7 +296,7 @@ class _NameFieldState extends State<NameField> {
     ),
   ],
   limitations: [
-    'Local candidate 0.2.2 includes controller synchronization and listener cleanup repairs; hosted older versions may differ.',
+    'NibComponents 0.3.0 includes controller synchronization and listener cleanup repairs.',
     'NibTextarea counter uses String.length (UTF-16 code units), not a grapheme count.',
     'Widget tests do not establish physical-device or screen-reader behavior.',
   ],

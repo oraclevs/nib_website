@@ -1,13 +1,10 @@
 import 'site_content.dart';
+import 'motion_guides.dart';
 
-// Guide examples are still checked against the 0.3.5 archive.
-const motionPublishedVersion = '0.3.5';
-const motionLatestVersion = '0.3.7';
 const motionReleaseNote =
-    'These guides were checked against nib_motion $motionPublishedVersion. '
-    'Version $motionLatestVersion is published on pub.dev. '
-    'Version 0.4.0 is being prepared for Flutter 3.50 and the standalone Material UI package. '
-    'Shader rendering needs checks on your target device.';
+    'These guides cover nib_motion $motionDocsVersion on Flutter 3.50 or newer. '
+    'Material widgets use the standalone material_ui package. '
+    'Check shader rendering on your target device.';
 
 const motionCapabilities = <DocSection>[
   DocSection(

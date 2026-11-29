@@ -71,7 +71,7 @@ String? minimalComponentDocExample(DocExample example) =>
 
 String _wrap({required String fields, required String body}) =>
     '''// Add nib_components to your Flutter app, then paste into lib/main.dart.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 void main() => runApp(const MaterialApp(home: Scaffold(

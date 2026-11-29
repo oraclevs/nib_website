@@ -2,7 +2,7 @@ import '../../components/component_toggle.dart';
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:nib_motion/nib_motion.dart';
 
@@ -201,7 +201,7 @@ class _MotionTextExampleState extends State<MotionTextExample> {
   child: $child,
 )''';
     }
-    return '''import 'package:flutter/material.dart';
+    return '''import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(MaterialApp(

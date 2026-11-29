@@ -8,6 +8,8 @@ import 'package:nib_ember_living/recipes/recipe_catalog.dart';
 import 'package:nib_ember_living/recipes/recipe_export.dart';
 import 'package:nib_ember_living/recipes/recipe_tuning.dart';
 
+import '../support/package_roots.dart';
+
 void main() {
   test('recipe guide links resolve to real articles', () {
     final routes = SiteContent.articles.map((article) => article.route).toSet();
@@ -20,6 +22,10 @@ void main() {
   test('copied default and tuned examples execute in an isolated consumer', () async {
     final project = Directory.current.absolute;
     final root = project.parent;
+    final motionSource = resolvedPackageRoot('nib_motion')
+        .substring(root.path.length + 1);
+    final componentsSource = resolvedPackageRoot('nib_components')
+        .substring(root.path.length + 1);
     final temp = await Directory.systemTemp.createTemp('nib-copied-consumer-');
     final stamp = DateTime.now().toUtc().toIso8601String().replaceAll(':', '-');
     final evidence = Directory(
@@ -69,10 +75,7 @@ void main() {
     }
 
     final dependencyPaths = <String>[];
-    for (final packagePath in [
-      'MotionNib/motion',
-      'ComponetsNib/nib_components',
-    ]) {
+    for (final packagePath in [motionSource, componentsSource]) {
       dependencyPaths.add('$packagePath/pubspec.yaml');
       for (final folder in ['lib', 'shaders']) {
         final directory = Directory('${root.path}/$packagePath/$folder');
@@ -97,9 +100,9 @@ void main() {
     // Preserve the package implementation changed by this pass, alongside the
     // manifest and full library hashes identifying the dependency graph.
     for (final path in [
-      'MotionNib/motion/lib/src/presets/nib_flip.dart',
-      'MotionNib/motion/pubspec.yaml',
-      'ComponetsNib/nib_components/pubspec.yaml',
+      '$motionSource/lib/src/presets/nib_flip.dart',
+      '$motionSource/pubspec.yaml',
+      '$componentsSource/pubspec.yaml',
     ]) {
       final target = File('${evidence.path}/dependency-inputs/$path');
       await target.parent.create(recursive: true);
@@ -136,13 +139,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   nib_motion:
-    path: ${root.path}/MotionNib/motion
+    path: ${root.path}/$motionSource
   nib_components:
-    path: ${root.path}/ComponetsNib/nib_components
+    path: ${root.path}/$componentsSource
 dependency_overrides:
   nib_motion:
-    path: ${root.path}/MotionNib/motion
+    path: ${root.path}/$motionSource
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -361,7 +365,7 @@ class _ExportCase {
 
 String _consumerTests(List<_ExportCase> cases) {
   final output = StringBuffer(
-    "import 'package:flutter/material.dart';\nimport 'package:flutter_test/flutter_test.dart';\nimport 'package:nib_motion/nib_motion.dart';\n",
+    "import 'package:material_ui/material_ui.dart';\nimport 'package:flutter_test/flutter_test.dart';\nimport 'package:nib_motion/nib_motion.dart';\n",
   );
   for (var index = 0; index < cases.length; index++) {
     output.writeln(
