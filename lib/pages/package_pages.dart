@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../content/site_content.dart';
 import '../content/motion_capabilities.dart';
@@ -79,7 +79,7 @@ class PackagesPage extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Published packages and local candidates are labeled separately.',
+                        'Check package versions before copying an example.',
                         style: TextStyle(color: Ember.muted, fontSize: 13),
                       ),
                     ],

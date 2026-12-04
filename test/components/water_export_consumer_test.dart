@@ -6,11 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_ember_living/components/component_export.dart';
 import 'package:nib_ember_living/components/guides/glass_component_guide.dart';
 
+import '../support/package_roots.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('water exports compile and mount in a clean local consumer', () async {
     final website = Directory.current;
     final root = website.parent.path;
+    final motion = resolvedPackageRoot('nib_motion');
+    final components = resolvedPackageRoot('nib_components');
     final consumer = await Directory.systemTemp.createTemp('nib-water-export-');
     final evidence = Directory('$root/docs/water/evidence/consumer')
       ..createSync(recursive: true);
@@ -73,7 +77,7 @@ void main() {
     File('${consumer.path}/lib/short.dart').writeAsStringSync(short);
     File('${evidence.path}/short.dart').writeAsStringSync(short);
     File('${consumer.path}/test/exports_test.dart').writeAsStringSync('''
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
 ${imports.join('\n')}
@@ -87,13 +91,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   nib_components:
-    path: $root/ComponetsNib/nib_components
+    path: $components
   nib_motion:
-    path: $root/MotionNib/motion
+    path: $motion
 dependency_overrides:
   nib_motion:
-    path: $root/MotionNib/motion
+    path: $motion
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -8,8 +8,7 @@ import 'package:nib_ember_living/content/site_content.dart';
 
 void main() {
   final inventory = jsonDecode(
-    File('docs/evidence/2026-10-28-components/inventory.json')
-        .readAsStringSync(),
+    File('test/fixtures/component_inventory.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final reference = jsonDecode(
     File('assets/reference/public_api.json').readAsStringSync(),

@@ -27,7 +27,7 @@ const detailedEcosystemGuides = <DocArticle>[
           "You need a Flutter app that already runs with MaterialApp. Add the package with the command above, then replace lib/main.dart with this small screen. MaterialApp supplies Flutter theme and direction; Scaffold supplies the page surface. The example keeps one integer in State. Each press runs onPressed, increments the integer inside setState, and rebuilds the text. NibButton handles focus, tapping and appearance; the integer remains application state.",
           "Run the screen before adding animation. Press Add one twice and verify that the number is two. The live button demo follows the same flow and also has Reset. Try moving the integer declaration into build: it returns to zero on every rebuild. Move it back to State to restore persistence. This distinction applies to form keys, selected values and controllers throughout the library.",
         ],
-        code: r'''import 'package:flutter/material.dart';
+        code: r'''import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 void main() => runApp(const MaterialApp(home: CountPage()));
@@ -1104,7 +1104,7 @@ dependency_overrides:
           "Create the runtime once when the host screen starts. It holds validated surface snapshots, data bindings and registered capabilities. NibCatalog.basic() describes four supported components: Text, Column, Button and TextField. The Flutter renderer supplies their builders. A catalog describes which data is legal; a builder turns accepted data into widgets.",
           "The complete example below creates a surface, adds a root Column with one Text child, and provides the bound title. Each operation returns a result. Stopping on a rejected result during fixture development makes the first mistake visible rather than letting later errors obscure it. In a streaming host, keep the last valid surface and show recoverable feedback instead of throwing away the whole session.",
         ],
-        code: r'''import 'package:flutter/material.dart';
+        code: r'''import 'package:material_ui/material_ui.dart';
 import 'package:nib_genui/nib_genui.dart';
 
 void main() => runApp(const MaterialApp(home: FixturePage()));

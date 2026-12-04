@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_ember_living/components/component_theme.dart';
 import 'package:nib_ember_living/components/component_catalog.dart';
@@ -85,7 +85,7 @@ void main() {
           exported,
           contains(
             theme
-                .replaceFirst("import 'package:flutter/material.dart';", '')
+                .replaceFirst("import 'package:material_ui/material_ui.dart';", '')
                 .trim(),
           ),
         );

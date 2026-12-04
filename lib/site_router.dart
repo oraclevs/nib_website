@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The public locations supported by the website. Unknown locations are kept
 /// intact so a useful not-found screen can show the requested address.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Complete Material palette for Ember previews and their copied examples.
 /// Explicit container roles prevent SDK fallback blue/teal from leaking in.

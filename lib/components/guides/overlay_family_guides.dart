@@ -419,7 +419,7 @@ const _popoverGuide = ComponentGuide(
       heading: 'Treat placement as a preference',
       paragraphs: [
         'NibPopoverPlacement offers bottom, top, start, and end. Positioning can flip and clamp to the available viewport. gap separates trigger and panel; maxWidth is a ceiling. showArrow defaults to false. Check edges and right-to-left layouts rather than assuming the preferred side always fits.',
-        'This anchored family uses the nearest overlay, so its bounded website preview differs from page-modal root helpers. The candidate geometry repairs convert positions into the owning overlay coordinate space. A passing root-overlay example alone cannot prove local-overlay bounds.',
+        'This anchored family uses the nearest overlay, so its bounded website preview differs from page-modal root helpers. The nib_components 0.3.0 geometry repairs convert positions into the owning overlay coordinate space. A passing root-overlay example alone cannot prove local-overlay bounds.',
       ],
     ),
     DocSection(
@@ -633,7 +633,7 @@ const _contextGuide = ComponentGuide(
       id: 'bounds',
       heading: 'Check root and submenu bounds',
       paragraphs: [
-        'Opening near an edge requires checking both the first level and its submenu. Overlay origins matter: a global position must be converted before local layout. The candidate geometry repair addresses that conversion rather than moving the target away from an edge.',
+        'Opening near an edge requires checking both the first level and its submenu. Overlay origins matter: a global position must be converted before local layout. The nib_components 0.3.0 geometry repair addresses that conversion rather than moving the target away from an edge.',
         'The tests exercise helper selection, a disabled item, a submenu, and the long-press wrapper. Physical touch latency, platform context-menu interception, and screen-reader discovery remain separate checks. Keep the explicit button available when pointer hardware is absent.',
       ],
     ),

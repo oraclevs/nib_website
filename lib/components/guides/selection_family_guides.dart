@@ -15,7 +15,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "NibButtonVariant",
     ],
     source:
-        "ComponetsNib/nib_components/lib/src/button/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/button/; nib_components 0.3.0 source",
     demoClass: "ButtonComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(
@@ -108,7 +108,7 @@ const selectionComponentGuides = <ComponentGuide>[
     summary: "Choose one item or express a mixed selection.",
     symbols: ["NibCheckbox"],
     source:
-        "ComponetsNib/nib_components/lib/src/checkbox/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/checkbox/; nib_components 0.3.0 source",
     demoClass: "CheckboxComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(text: 'Include release notes', value: 0),
@@ -182,7 +182,7 @@ const selectionComponentGuides = <ComponentGuide>[
     summary: "Change a setting and show when confirmation is pending.",
     symbols: ["NibSwitch", "NibSwitchThumbBuilder", "NibSwitchThumbState"],
     source:
-        "ComponetsNib/nib_components/lib/src/switch/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/switch/; nib_components 0.3.0 source",
     demoClass: "SwitchComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(
@@ -276,7 +276,7 @@ const selectionComponentGuides = <ComponentGuide>[
     category: "Inputs and selection",
     summary: "Choose exactly one option with native-style arrow-key selection.",
     symbols: ["NibRadioGroup", "NibRadioOption", "NibRadioOptionBuilder"],
-    source: "ComponetsNib/nib_components/lib/src/radio_group/; local 0.2.2 candidate",
+    source: "ComponetsNib/nib_components/lib/src/radio_group/; nib_components 0.3.0 source",
     demoClass: "RadioGroupComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(text: 'daily', vertical: true),
@@ -354,7 +354,7 @@ const selectionComponentGuides = <ComponentGuide>[
     summary:
         "Press one style or combine several without inventing a controller.",
     symbols: ["NibToggleGroup", "NibToggleOption"],
-    source: "ComponetsNib/nib_components/lib/src/toggle_group/; local 0.2.2 candidate",
+    source: "ComponetsNib/nib_components/lib/src/toggle_group/; nib_components 0.3.0 source",
     demoClass: "ToggleGroupComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(text: '', multiple: false),
@@ -437,7 +437,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "NibSliderThumbState",
     ],
     source:
-        "ComponetsNib/nib_components/lib/src/slider/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/slider/; nib_components 0.3.0 source",
     demoClass: "SliderComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(value: 40, text: '85', searchable: true),
@@ -538,7 +538,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "resolveNibSelectEnter",
     ],
     source:
-        "ComponetsNib/nib_components/lib/src/select/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/select/; nib_components 0.3.0 source",
     demoClass: "SelectComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(
@@ -651,7 +651,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "NibComboboxOptionsLoader",
     ],
     source:
-        "ComponetsNib/nib_components/lib/src/combobox/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/combobox/; nib_components 0.3.0 source",
     demoClass: "ComboboxComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(text: '', variant: 'local', interactive: true),
@@ -729,12 +729,12 @@ const selectionComponentGuides = <ComponentGuide>[
         id: "troubleshooting",
         heading: "The list is empty or a query is not visible",
         paragraphs: [
-          "Inspect loading, filtering, disabled options, and whether the async fixture has completed. Controller.open() in this candidate does not initialize the visible option list until the field interaction populates it; use the field to open this demo. Do not claim that setQuery is a full text-controller API. A fresh controller on every rebuild loses selection and query state.",
+          "Inspect loading, filtering, disabled options, and whether the async fixture has completed. Controller.open() in nib_components 0.3.0 does not initialize the visible option list until the field interaction populates it; use the field to open this demo. Do not claim that setQuery is a full text-controller API. A fresh controller on every rebuild loses selection and query state.",
         ],
       ),
     ],
     limitations: [
-      "Controller.open() alone does not populate options before the first field interaction in this candidate.",
+      "Controller.open() alone does not populate options before the first field interaction in nib_components 0.3.0.",
     ],
   ),
   ComponentGuide(
@@ -753,7 +753,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "NibDateRange",
       "NibDisabledDayPredicate",
     ],
-    source: "ComponetsNib/nib_components/lib/src/date_picker/; local 0.2.2 candidate",
+    source: "ComponetsNib/nib_components/lib/src/date_picker/; nib_components 0.3.0 source",
     demoClass: "DatePickerComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(
@@ -868,7 +868,7 @@ const selectionComponentGuides = <ComponentGuide>[
       "NibOtpKeypadStyle",
     ],
     source:
-        "ComponetsNib/nib_components/lib/src/otp_input/; local 0.2.2 candidate",
+        "ComponetsNib/nib_components/lib/src/otp_input/; nib_components 0.3.0 source",
     demoClass: "OtpInputComponentDemo",
     demoFile: "lib/components/examples/selection_family_demos.dart",
     initial: ComponentSettings(

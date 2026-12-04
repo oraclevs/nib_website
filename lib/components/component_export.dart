@@ -72,7 +72,7 @@ String componentShortSource(ComponentGuide guide) {
       "import 'package:nib_motion/nib_motion.dart' show NibTransition;",
     _ => '',
   };
-  return '''import 'package:flutter/material.dart';
+  return '''import 'package:material_ui/material_ui.dart';
 $componentsImport
 $motionImport
 
@@ -137,7 +137,7 @@ Future<String> componentRunnableSource(
     bodies.add(source.replaceAll(directive, '').trim());
   }
   return '''// Complete configured example. Dependencies: flutter, nib_components, nib_motion.
-// The website verifies local candidate packages; see the guide's version note.
+// The website checks nib_motion 0.4.0 and nib_components 0.3.0; see the guide's version note.
 ${imports.join('\n')}
 
 ${bodies.join('\n\n')}

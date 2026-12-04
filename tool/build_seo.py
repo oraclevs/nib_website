@@ -49,10 +49,10 @@ def sections(values):
                 result += table(block['headers'], block['rows'])
             elif block['kind'] == 'link':
                 result += '<p>' + link(block['route'], block['label']) + '</p>'
-        if s['code']:
-            result += '<pre><code class="language-dart">' + E(s['code']) + '</code></pre>'
         if s['api']:
             result += table(['API', 'Type', 'Default', 'Behavior'], [[a['name'], a['type'], a['default'], a['description']] for a in s['api']])
+        if s['code']:
+            result += '<pre><code class="language-dart">' + E(s['code']) + '</code></pre>'
         if s['note']:
             result += '<aside class="callout">' + E(s['note']) + '</aside>'
         result += '</section>'
@@ -76,11 +76,11 @@ def markdown_sections(values):
                 out += '\n' + lines(b['items']) + '\n'
             else:
                 out += '\n' + ' | '.join(b['headers']) + '\n' + '\n'.join(' | '.join(row) for row in b['rows']) + '\n'
+        for a in s['api']:
+            out += f'\n- {a["name"]} ({a["type"]}; default {a["default"]}): {a["description"]}\n'
         if s['code']:
             fence = '`' * max(3, max((len(m[0])+1 for m in re.finditer(r'`+', s['code'])), default=3))
             out += f'\n{fence}dart\n{s["code"]}\n{fence}\n'
-        for a in s['api']:
-            out += f'\n- {a["name"]} ({a["type"]}; default {a["default"]}): {a["description"]}\n'
         if s['note']:
             out += '\nNote: ' + s['note'] + '\n'
     return out
@@ -97,7 +97,7 @@ def create_pages(data):
     packages = data['packages']
     add('/', 'Nib — Flutter animation and UI components',
         'Build expressive Flutter interfaces with NibMotion and NibComponents. Explore interactive examples, tune animations, and learn the APIs.', 'ECOSYSTEM',
-        '<p class="intro">Make every interaction count.</p>' + paras(['NibMotion animates your Flutter widgets. NibComponents brings controls, forms, overlays and navigation built on that motion. Try the examples, change the settings, and take the Dart code into your app.']) + cards(packages) + '<h2>Start building</h2>' + '<p>' + link('/docs/motion/getting-started', 'Your first Flutter animation') + ' · ' + link('/components', 'Explore the component catalog') + ' · ' + link('/examples', 'Try motion examples') + '</p><aside class="callout">The site includes local candidate features. Check each guide’s release and platform notes. NibGenUI is an unpublished, experimental A2UI subset.</aside>')
+        '<p class="intro">Make every interaction count.</p>' + paras(['NibMotion animates your Flutter widgets. NibComponents brings controls, forms, overlays and navigation built on that motion. Try the examples, change the settings, and take the Dart code into your app.']) + cards(packages) + '<h2>Start building</h2>' + '<p>' + link('/docs/motion/getting-started', 'Your first Flutter animation') + ' · ' + link('/components', 'Explore the component catalog') + ' · ' + link('/examples', 'Try motion examples') + '</p><aside class="callout">Check each guide’s release and platform notes. NibGenUI is an unpublished, experimental A2UI subset.</aside>')
     add('/packages', 'The Nib Flutter ecosystem', 'Explore NibMotion, NibComponents and the experimental NibGenUI preview. Find installation instructions, package guides and platform limits.', 'ECOSYSTEM', cards(packages))
     for p in packages:
         guides = [a for a in data['articles'] if a['packageId'] == p['id']]
@@ -114,7 +114,14 @@ def create_pages(data):
     add('/examples', 'Flutter animation examples — NibMotion', 'Try interactive Flutter animation examples: springs, keyframes, drag gestures, layout, presence and scroll effects. Tune the motion and copy the Dart code.', 'MOTION', cards([r for r in data['recipes'] if r['gallery']]))
     for a in data['articles']:
         body = '<nav class="toc" aria-label="On this page">' + ''.join(link(a['route']+'#'+s['id'], s['heading']) for s in a['sections']) + '</nav>' + sections(a['sections'])
-        add(a['route'], a['title'] + ' — ' + {'motion':'NibMotion','components':'NibComponents','genui':'NibGenUI'}[a['packageId']], a['summary'], 'DOCUMENTATION', body, markdown_sections(a['sections']))
+        markdown = markdown_sections(a['sections'])
+        if a['packageId'] == 'motion':
+            source = data['motionDocsSource']
+            edit = f'https://github.com/oraclevs/nib_motion/edit/{source["edit_ref"]}/{a["source"]}'
+            provenance = f'nib_motion {source["version"]} · {source["channel"]} · source {source["commit"]}'
+            body = '<p>' + E(provenance) + ' · ' + link(edit, 'Edit this page on GitHub') + '</p>' + body
+            markdown = provenance + '\n\n[Edit this page on GitHub](' + edit + ')\n\n' + markdown
+        add(a['route'], a['title'] + ' — ' + {'motion':'NibMotion','components':'NibComponents','genui':'NibGenUI'}[a['packageId']], a['summary'], 'DOCUMENTATION', body, markdown)
     for g in data['components']:
         body = paras([g['summary']]) + '<p>' + link(g['docsRoute'], 'Read the full component guide and API') + '</p><h2>Public widgets and APIs</h2>' + listing([{'text': s} for s in g['symbols']]) + '<h2>Example Dart code</h2><pre><code class="language-dart">' + E(g['minimalCode']) + '</code></pre><h2>Playground controls</h2>'
         body += table(['Control', 'Type', 'Options or range', 'Help'], [[c['label'], c['kind'], ', '.join(c['choices']) if c['choices'] else (str(c['min'])+'–'+str(c['max']) if c['kind']=='number' else ''), c['help'] or ''] for c in g['controls']])
@@ -191,6 +198,12 @@ def main():
     if urlsplit(origin).scheme != 'https' or urlsplit(origin).path:
         parser.error('--origin must be an HTTPS origin without a path')
     production = args.mode == 'production'
+    provenance = json.loads((ROOT/'assets/reference/motion_docs_source.json').read_text())
+    if production and provenance['channel'] != 'stable':
+        raise RuntimeError('Next documentation cannot be deployed as stable production')
+    contract = json.loads((ROOT / 'tool/motion_release_contract.json').read_text())
+    if production and not contract.get('archive_sha256'):
+        raise RuntimeError('Production requires a verified nib_motion archive hash')
     data = json.loads((ROOT/'build/seo/content.json').read_text())
     output = ROOT/args.output
     if output.exists():
@@ -199,6 +212,7 @@ def main():
         shutil.rmtree(output)
     static = output/'static'
     shutil.copytree(ROOT/args.flutter_build, static)
+    shutil.copyfile(ROOT/'assets/reference/motion_docs_source.json', static/'motion-docs-source.json')
     # Source maps and compiler internals are not needed in a public deployment.
     for file in static.rglob('*.map'):
         file.unlink()
@@ -232,7 +246,7 @@ def main():
     agent_index = ['# Nib\n', '> Flutter motion and component documentation, examples and interactive playgrounds.\n',
         'Canonical site: '+origin+'\n',
         'The text view (?view=text) works without the Flutter runtime. Markdown guides are linked below. These are reading aids, not a separate product or a claim of protocol compatibility.\n',
-        'NibMotion and NibComponents are published packages. Some examples use local candidate features; keep each guide’s release and platform limitations. NibGenUI remains an unpublished A2UI v0.9.1 subset.\n', '## Pages\n']
+        'NibMotion and NibComponents are published packages. Check each guide’s release and platform limitations. NibGenUI remains an unpublished A2UI v0.9.1 subset.\n', '## Pages\n']
     full = []
     for page in pages:
         route = page['route']

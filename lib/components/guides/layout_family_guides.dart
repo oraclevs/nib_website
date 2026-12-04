@@ -145,7 +145,7 @@ const layoutComponentGuides = <ComponentGuide>[
         heading: "Use NibFlipCard for a two-face interaction",
         paragraphs: [
           "Choose Flip to render the actual NibFlipCard. Tap the visible face to request the other one. front and back are independent widget subtrees; isFlipped and onFlippedChanged make the host the state owner. Omit isFlipped to use the widget’s local flip state.",
-          "NibFlipCard has no animated parameter. Its duration defaults to 600 milliseconds, and flipAxis selects the rotation: Axis.horizontal rotates around Y, while Axis.vertical rotates around X. The duration control changes that real duration. A zero duration settles immediately in the selected motion candidate.",
+          "NibFlipCard has no animated parameter. Its duration defaults to 600 milliseconds, and flipAxis selects the rotation: Axis.horizontal rotates around Y, while Axis.vertical rotates around X. The duration control changes that real duration. A zero duration settles immediately with NibMotion 0.4.0.",
         ],
       ),
       DocSection(

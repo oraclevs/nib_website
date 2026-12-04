@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../ember_theme.dart';
@@ -250,7 +250,7 @@ class _ComponentExplorerPageState extends State<ComponentExplorerPage> {
               child: Padding(
                 padding: EdgeInsets.only(bottom: 40),
                 child: Text(
-                  'View-only previews. Each playground uses the same component and exports its configured source. Local candidate: nib_components 0.2.2; published releases may differ.',
+                  'View-only previews. Each playground uses the same component and exports its configured source. These examples use nib_components 0.3.0.',
                   style: TextStyle(
                     color: Ember.muted,
                     fontSize: 11,
@@ -899,8 +899,8 @@ class _ComponentGuidePageState extends State<ComponentGuidePage> {
           const SizedBox(height: 12),
           Text(
             widget.guide.composition
-                ? 'Composition using local nib_motion 0.3.4 and nib_components 0.2.2 candidates.'
-                : 'Source: local nib_components 0.2.2 candidate. The published release may differ.',
+                ? 'Composition using nib_motion 0.4.0 and nib_components 0.3.0.'
+                : 'Source: nib_components 0.3.0.',
             style: TextStyle(color: Ember.muted, fontSize: 12),
           ),
           _heading('try-it', 'Try it'),
@@ -1310,8 +1310,8 @@ class _ComponentGuidePageState extends State<ComponentGuidePage> {
               const SizedBox(height: 16),
               Text(
                 widget.guide.composition
-                    ? 'Local Motion 0.3.4 / Components 0.2.2 composition.'
-                    : 'Local nib_components 0.2.2 candidate; published releases may differ.',
+                    ? 'Motion 0.4.0 / Components 0.3.0 composition.'
+                    : 'Source: nib_components 0.3.0.',
                 style: const TextStyle(color: Ember.muted, fontSize: 11),
               ),
               const SizedBox(height: 16),

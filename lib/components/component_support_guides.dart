@@ -50,7 +50,7 @@ const componentSupportSymbols = <String, List<String>>{
   'validation': ['NibValidator', 'NibValidators', 'NibInput', 'NibTextarea'],
 };
 
-/// Cross-family guides for the selected local nib_components 0.2.2 candidate.
+/// Cross-family guides for nib_components 0.3.0.
 /// Family routes are the canonical IDs in the component source inventory.
 const componentSupportArticles = <DocArticle>[
   DocArticle(
@@ -353,7 +353,7 @@ class _TabScreenState extends State<TabScreen> {
         heading: 'Preserve selection as well as text',
         paragraphs: [
           'TextEditingController.value contains text, selection, and the composing range. Reassigning controller.text during every rebuild can discard the cursor and interrupt input methods. Change it only for an explicit edit or accepted external update. Use a complete TextEditingValue when your application must set both text and selection.',
-          'For NibInput and NibTextarea, initialValue seeds internally owned text. It is not a live command to replace the draft on each rebuild. Passing both initialValue and controller is an assertion error. In the current candidate, switching from an external controller to internal ownership preserves the editing value; switching to a supplied controller adopts that controller’s value. Prefer stable ownership for an ordinary form.',
+          'For NibInput and NibTextarea, initialValue seeds internally owned text. It is not a live command to replace the draft on each rebuild. Passing both initialValue and controller is an assertion error. In nib_components 0.3.0, switching from an external controller to internal ownership preserves the editing value; switching to a supplied controller adopts that controller’s value. Prefer stable ownership for an ordinary form.',
         ],
         blocks: [
           DocLink(
@@ -393,7 +393,7 @@ class _TabScreenState extends State<TabScreen> {
           'Most component constructors with an animated argument default it to false. Turning it on adds the documented NibMotion effect: a button press response, an input message transition, or an overlay entrance. The component still needs its ordinary callback and state when animation is disabled. Website playgrounds explicitly start their supported animations; that showcase configuration does not change the package constructor defaults.',
           'A transition argument configures that component’s documented motion path. It is not a global speed control for every descendant. Import nib_motion explicitly when writing NibTransition; nib_components uses it as a dependency but does not re-export the entire motion API.',
         ],
-        code: r'''import 'package:flutter/material.dart';
+        code: r'''import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart';
 
@@ -446,7 +446,7 @@ NibButton(
         id: 'respect-system-preference',
         heading: 'Respect the preference at the relevant layer',
         paragraphs: [
-          'NibMotion and NibFlip use the motion package’s reduced-motion policy. With its default policy, the system MediaQuery.disableAnimations preference causes motion to settle at the target. The local candidate’s NibFlip also keeps only the actually visible face in focus traversal and semantics while a flip is running.',
+          'NibMotion and NibFlip use the motion package’s reduced-motion policy. With its default policy, the system MediaQuery.disableAnimations preference causes motion to settle at the target. NibMotion 0.4.0’s NibFlip also keeps only the actually visible face in focus traversal and semantics while a flip is running.',
           'A loader is a separate case. Replace a decorative spinning loader with readable static status when reduced motion is requested. TickerMode can silence tickers in an inactive preview, but it does not label the work, cancel a request, or establish a reduced-motion policy for arbitrary timers. Do not rely on it as the only accessibility control.',
         ],
         code: r'''Widget busyStatus(BuildContext context) {
@@ -657,7 +657,7 @@ NibButton(
         paragraphs: [
           'Keep field labels visible while an error is shown. A validator should say what to fix, and a submission status should say what happened. Color alone is insufficient. NibInput and NibTextarea display error or helper text; your host decides whether to focus the first invalid field and where a summary belongs.',
           'A custom-painted NibCircularLoader does not provide a task name on its own. Add a semantic status such as Saving changes, and provide readable static feedback under reduced motion. Avoid announcing every animation frame or repeated polling update as a live region. Announce a meaningful status change.',
-          'NibFlipCard accepts frontSemanticLabel and backSemanticLabel for tappable faces. Its visibility and focus behavior also depends on the resolved NibFlip implementation. The current local motion candidate gates focus and semantics by the actually visible face; do not infer that every older hosted dependency has that repair.',
+          'NibFlipCard accepts frontSemanticLabel and backSemanticLabel for tappable faces. Its visibility and focus behavior also depends on the resolved NibFlip implementation. NibMotion 0.4.0 gates focus and semantics by the actually visible face; do not infer that every older hosted dependency has that repair.',
         ],
         blocks: [
           DocLink(
@@ -802,7 +802,7 @@ Widget buildForm() => Form(
         id: 'server-errors',
         heading: 'Show server feedback without losing the draft',
         paragraphs: [
-          'errorText is a host-supplied forced error. The current candidate forwards it to FormField.forceErrorText, so Form.validate fails while it is set and the validator is not evaluated. It takes precedence over the validator and helper text. Keep it in application state, associate it with the submitted value, and clear or replace it when that value changes.',
+          'errorText is a host-supplied forced error. NibComponents 0.3.0 forwards it to FormField.forceErrorText, so Form.validate fails while it is set and the validator is not evaluated. It takes precedence over the validator and helper text. Keep it in application state, associate it with the submitted value, and clear or replace it when that value changes.',
           'Disable repeated submission while a request is pending, retain the draft on failure, and ignore responses belonging to an older draft. After an await, check mounted before updating the screen. The backend must still validate and authorize the request; a passing local regex is only local feedback.',
         ],
         blocks: [

@@ -1,12 +1,10 @@
 import 'site_content.dart';
+import 'motion_guides.dart';
 
-// Reviewed against the hosted archive; the showcase candidate is not a release.
-const motionPublishedVersion = '0.3.5';
-const motionPendingVersion = '0.3.6';
 const motionReleaseNote =
-    'These guides target nib_motion $motionPublishedVersion on pub.dev. '
-    '$motionPendingVersion is pending review and is not published. '
-    'Shader rendering needs checks on your target device.';
+    'These guides cover nib_motion $motionDocsVersion on Flutter 3.50 or newer. '
+    'Material widgets use the standalone material_ui package. '
+    'Check shader rendering on your target device.';
 
 const motionCapabilities = <DocSection>[
   DocSection(

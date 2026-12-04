@@ -15,8 +15,9 @@ void main(List<String> args) {
       }
       final imports = <String>[];
       if (!source.contains('package:flutter/') &&
+          !source.contains('package:material_ui/') &&
           RegExp(r'\b(Widget|State|BuildContext)\b').hasMatch(source)) {
-        imports.add("import 'package:flutter/material.dart';");
+        imports.add("import 'package:material_ui/material_ui.dart';");
       }
       final package = switch (article.packageId) {
         'motion' => 'nib_motion',

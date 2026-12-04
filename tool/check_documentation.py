@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate exported website guides against the reviewed hosted Motion source.
+"""Validate exported website guides against the reviewed Motion source.
 
 Run export_site_content_test.dart and generate_api_reference.dart --check first.
-This checks contracts; it never replaces human-authored guides with package docs.
+Checks the imported canonical guides, website presentation and release contract.
 """
 import hashlib
 import json
@@ -73,22 +73,32 @@ def main():
     reference = json.loads((ROOT / 'assets/reference/public_api.json').read_text())
     contract = json.loads((ROOT / 'tool/motion_release_contract.json').read_text())
     errors = content_errors(data, reference)
+    provenance = json.loads((ROOT / 'tool/motion_docs.lock.json').read_text())
+    expected_source = {'commit': provenance['commit'], 'version': provenance['package_version'], 'channel': provenance['channel'], 'edit_ref': provenance['edit_ref']}
+    if data.get('motionDocsSource') != expected_source:
+        errors.append('Exported documentation source differs from the canonical lock')
+    mappings = json.loads((ROOT / 'tool/motion_docs_routes.json').read_text())['guides']
+    actual = {(a['id'], a['route'], a.get('source')) for a in data['articles'] if a['packageId'] == 'motion'}
+    if actual != {(g['id'], g['route'], g['source']) for g in mappings}:
+        errors.append('Canonical source-to-route coverage differs from the export')
     if data['motionVersion'] != contract['version']:
-        errors.append('Website version differs from reviewed hosted release')
-    source = ROOT.parent / 'MotionNib/motion'
+        errors.append('Website version differs from reviewed Motion source')
+    packages = json.loads((ROOT / '.dart_tool/package_config.json').read_text())['packages']
+    motion = next(package for package in packages if package['name'] == 'nib_motion')
+    source = (ROOT / '.dart_tool' / motion['rootUri']).resolve()
     manifest = (source / 'pubspec.yaml').read_text()
     if not re.search(r'^version: ' + re.escape(contract['version']) + r'\s*$', manifest, re.M):
-        errors.append('Resolved Motion checkout is not the reviewed release')
+        errors.append('Resolved Motion checkout is not the reviewed source')
     actual_files = {p.relative_to(source).as_posix() for p in (source / 'lib').rglob('*') if p.is_file()}
     if actual_files != set(contract['files']):
         errors.append('Public implementation file inventory changed; review the release contract')
     for path, expected in contract['files'].items():
         file = source / path
         if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != expected:
-            errors.append(f'Implementation drift from pub.dev archive: {path}')
+            errors.append(f'Implementation drift from reviewed source: {path}')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'PASS: {len(data["articles"])} guides; navigation, links, anchors, public names, example assets and hosted Motion {contract["version"]} source hashes.')
+    print(f'PASS: {len(data["articles"])} guides; navigation, links, anchors, public names, example assets and Motion {contract["version"]} source hashes.')
 
 
 if __name__ == '__main__':

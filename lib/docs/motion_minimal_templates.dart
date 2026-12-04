@@ -4,7 +4,7 @@ const motionMinimalTemplates = <String, String>{
   'entrance|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -62,7 +62,7 @@ class _NibExampleState extends State<NibExample> {
   'bookmark|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -111,7 +111,7 @@ class _NibExampleState extends State<NibExample> {
   'water|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -163,7 +163,7 @@ class _NibExampleState extends State<NibExample> {
   'tuner|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -200,7 +200,7 @@ class _NibExampleState extends State<NibExample> {
   'shared-layout|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -255,7 +255,7 @@ class _NibExampleState extends State<NibExample> {
   'spring|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -302,7 +302,7 @@ class _NibExampleState extends State<NibExample> {
   'compare|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -362,7 +362,7 @@ class _NibExampleState extends State<NibExample> {
   'draw-follow|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -420,7 +420,7 @@ class _NibExampleState extends State<NibExample> {
   'counter|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -466,7 +466,7 @@ class _NibExampleState extends State<NibExample> {
   'progress|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -519,7 +519,7 @@ class _NibExampleState extends State<NibExample> {
   'linked|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -576,7 +576,7 @@ class _NibExampleState extends State<NibExample> {
   'pivot|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -629,7 +629,7 @@ class _NibExampleState extends State<NibExample> {
   'selection|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -694,7 +694,7 @@ class _NibExampleState extends State<NibExample> {
   'expand|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -749,7 +749,7 @@ class _NibExampleState extends State<NibExample> {
 ''',
   'accordion|': r'''// Add nib_components to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:nib_components/nib_components.dart';
 
@@ -798,7 +798,7 @@ class _NibExampleState extends State<NibExample> {
   'tab|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -841,7 +841,7 @@ class _NibExampleState extends State<NibExample> {
   'snap|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -885,7 +885,7 @@ class _NibExampleState extends State<NibExample> {
   'tween|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -926,7 +926,7 @@ class _NibExampleState extends State<NibExample> {
   'transform|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -971,7 +971,7 @@ class _NibExampleState extends State<NibExample> {
   'hover|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1019,7 +1019,7 @@ class _NibExampleState extends State<NibExample> {
   'drag|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1062,7 +1062,7 @@ class _NibExampleState extends State<NibExample> {
   'pinch|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1104,7 +1104,7 @@ class _NibExampleState extends State<NibExample> {
   'swipe|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1146,7 +1146,7 @@ class _NibExampleState extends State<NibExample> {
   'flip|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1187,7 +1187,7 @@ class _NibExampleState extends State<NibExample> {
   'preset|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1224,7 +1224,7 @@ class _NibExampleState extends State<NibExample> {
   'loop|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1268,7 +1268,7 @@ class _NibExampleState extends State<NibExample> {
   'keyframes|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1314,7 +1314,7 @@ class _NibExampleState extends State<NibExample> {
   'presence|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1362,7 +1362,7 @@ class _NibExampleState extends State<NibExample> {
   'layout|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1412,7 +1412,7 @@ class _NibExampleState extends State<NibExample> {
   'stagger|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1455,7 +1455,7 @@ class _NibExampleState extends State<NibExample> {
   'variants|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1499,7 +1499,7 @@ class _NibExampleState extends State<NibExample> {
   'viewport|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1551,7 +1551,7 @@ class _NibExampleState extends State<NibExample> {
   'accessibility|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1596,7 +1596,7 @@ class _NibExampleState extends State<NibExample> {
   'path|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1643,7 +1643,7 @@ class _NibExampleState extends State<NibExample> {
   'draw|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1690,7 +1690,7 @@ class _NibExampleState extends State<NibExample> {
   'navigation|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1736,7 +1736,7 @@ class _NibExampleState extends State<NibExample> {
   'glass|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1786,7 +1786,7 @@ class _NibExampleState extends State<NibExample> {
   'validation|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1849,7 +1849,7 @@ class _NibExampleState extends State<NibExample> {
   'controller|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1896,7 +1896,7 @@ class _NibExampleState extends State<NibExample> {
   'timeline|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -1956,7 +1956,7 @@ class _NibExampleState extends State<NibExample> {
   'values|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2004,7 +2004,7 @@ class _NibExampleState extends State<NibExample> {
   'physics|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2057,7 +2057,7 @@ class _NibExampleState extends State<NibExample>
   'scroll|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2130,7 +2130,7 @@ class _NibExampleState extends State<NibExample> {
   'parallax|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2190,7 +2190,7 @@ class _NibExampleState extends State<NibExample> {
   'route|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2234,7 +2234,7 @@ class _NibExampleState extends State<NibExample> {
   'text|':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2281,7 +2281,7 @@ class _NibExampleState extends State<NibExample> {
   'text|unit: NibTextUnit.character':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2328,7 +2328,7 @@ class _NibExampleState extends State<NibExample> {
   'text|unit: NibTextUnit.line':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2375,7 +2375,7 @@ class _NibExampleState extends State<NibExample> {
   'text|unit: NibTextUnit.character, origin: NibTextStaggerFrom.center':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2422,7 +2422,7 @@ class _NibExampleState extends State<NibExample> {
   'text|composed: true':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2476,7 +2476,7 @@ class _NibExampleState extends State<NibExample> {
   'text|spring: true':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2523,7 +2523,7 @@ class _NibExampleState extends State<NibExample> {
   'text|kind: TextMotionKind.typewriter':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2560,7 +2560,7 @@ class _NibExampleState extends State<NibExample> {
   'text|kind: TextMotionKind.gradient':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2600,7 +2600,7 @@ class _NibExampleState extends State<NibExample> {
   'text|kind: TextMotionKind.reveal':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2640,7 +2640,7 @@ class _NibExampleState extends State<NibExample> {
   'text|kind: TextMotionKind.revealGradient':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(
@@ -2683,7 +2683,7 @@ class _NibExampleState extends State<NibExample> {
   'text|kind: TextMotionKind.typingEntrance':
       r'''// Add nib_motion to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() => runApp(

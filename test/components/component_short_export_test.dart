@@ -7,6 +7,8 @@ import 'package:nib_ember_living/docs/doc_example_catalog.dart';
 import 'package:nib_ember_living/docs/motion_minimal_examples.dart';
 import 'package:nib_ember_living/components/component_export.dart';
 
+import '../support/package_roots.dart';
+
 void main() {
   test(
     'all 33 guides and 3 docs examples analyze as standalone main.dart files',
@@ -15,7 +17,8 @@ void main() {
         'nib-short-examples-',
       );
       addTearDown(() => project.delete(recursive: true));
-      final root = Directory.current.parent.absolute.path;
+      final motion = resolvedPackageRoot('nib_motion');
+      final components = resolvedPackageRoot('nib_components');
       final flutter =
           Platform.environment['FLUTTER_BIN'] ??
           '/home/occ/DevTools/flutter/bin/flutter';
@@ -28,13 +31,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   nib_motion:
-    path: $root/MotionNib/motion
+    path: $motion
   nib_components:
-    path: $root/ComponetsNib/nib_components
+    path: $components
 dependency_overrides:
   nib_motion:
-    path: $root/MotionNib/motion
+    path: $motion
 flutter:
   uses-material-design: true
 ''');

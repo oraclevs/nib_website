@@ -183,7 +183,7 @@ String motionTemplateSource(
   }
   return '''// Add ${family == 'accordion' ? 'nib_components' : 'nib_motion'} to your Flutter app, then paste into lib/main.dart.
 // Minimal primitive example; Full example includes the preview controls.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 ${family == 'accordion' ? '' : "import 'package:nib_motion/nib_motion.dart';"}
 ${family == 'accordion' ? "import 'package:nib_components/nib_components.dart';" : ''}
 
