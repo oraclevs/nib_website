@@ -72,8 +72,8 @@ preview deployment is separate evidence, not a claim that hosted deployment ran.
 
 When ready:
 
-1. Review and merge the website PR. Confirm that its Motion source SHA is the
-   stable canonical commit and its archive hash matches the published package.
+1. Confirm that website main uses the stable canonical Motion source and its
+   archive hash matches the published package.
 2. Add a **read-only deploy key** to the private `oraclevs/nib_genui` repository.
    Save its private key as `NIB_GENUI_DEPLOY_KEY` in nib_website's `trusted-build`
    environment. No cross-repository write token is needed.
@@ -88,10 +88,8 @@ When ready:
    environment and set `PRODUCTION_SYNC_ENABLED=true`. This enables scheduled
    stable documentation updates. Unset it to stop automatic production updates.
 
-Environment branch policies allow `main`; the initial preview work also allows
-`feat/canonical-motion-docs` in `trusted-build` and `preview`. Remove that
-exception after integration. `production` accepts main only. The repository
-rules require PR checks without requiring an unavailable second maintainer.
+The `trusted-build`, `preview`, and `production` environments accept `main`
+only. Repository rules require PR checks without requiring a second maintainer.
 
 ## Reproduce the same import and build locally
 
@@ -125,8 +123,9 @@ Contextual build-method fragments still require their lesson's host.
 
 For this workstation, use the SDK in `/home/occ/DevTools/flutter` and
 set `SEO_PYTHON` to the installed Python containing Pillow. Follow
-[DEPLOYMENT.md](../DEPLOYMENT.md) for preview upload and rollback. New sync work
-must not replace the approved November 3 production deployment without approval.
+[DEPLOYMENT.md](../DEPLOYMENT.md) for preview upload and rollback. The current
+production deployment is `dpl_7zAcW3L2TAHtepw74BsepWYB2Ay7`; future production
+syncs require owner approval.
 
 ## Water API status
 
