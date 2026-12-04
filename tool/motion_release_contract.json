@@ -1,7 +1,7 @@
 {
   "version": "0.4.0",
   "minimum_flutter": ">=3.50.0",
-  "archive_sha256": null,
+  "archive_sha256": "bf45466b7366f3ce007cf0cec58a9c4df8c95fc916db743b312edf1bf423a046",
   "files": {
     "lib/nib_motion.dart": "d63f490da3899e9e421017ecb77a85ccfcedd1ca3fc4eb7a6acee5a86511998c",
     "lib/shaders/dissolve.frag": "c9cdc34feb26e8446af9def68d0ffd716e01f46fc0f236c85f15b866eb699275",

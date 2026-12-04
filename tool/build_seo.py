@@ -97,7 +97,7 @@ def create_pages(data):
     packages = data['packages']
     add('/', 'Nib — Flutter animation and UI components',
         'Build expressive Flutter interfaces with NibMotion and NibComponents. Explore interactive examples, tune animations, and learn the APIs.', 'ECOSYSTEM',
-        '<p class="intro">Make every interaction count.</p>' + paras(['NibMotion animates your Flutter widgets. NibComponents brings controls, forms, overlays and navigation built on that motion. Try the examples, change the settings, and take the Dart code into your app.']) + cards(packages) + '<h2>Start building</h2>' + '<p>' + link('/docs/motion/getting-started', 'Your first Flutter animation') + ' · ' + link('/components', 'Explore the component catalog') + ' · ' + link('/examples', 'Try motion examples') + '</p><aside class="callout">The site includes local candidate features. Check each guide’s release and platform notes. NibGenUI is an unpublished, experimental A2UI subset.</aside>')
+        '<p class="intro">Make every interaction count.</p>' + paras(['NibMotion animates your Flutter widgets. NibComponents brings controls, forms, overlays and navigation built on that motion. Try the examples, change the settings, and take the Dart code into your app.']) + cards(packages) + '<h2>Start building</h2>' + '<p>' + link('/docs/motion/getting-started', 'Your first Flutter animation') + ' · ' + link('/components', 'Explore the component catalog') + ' · ' + link('/examples', 'Try motion examples') + '</p><aside class="callout">Check each guide’s release and platform notes. NibGenUI is an unpublished, experimental A2UI subset.</aside>')
     add('/packages', 'The Nib Flutter ecosystem', 'Explore NibMotion, NibComponents and the experimental NibGenUI preview. Find installation instructions, package guides and platform limits.', 'ECOSYSTEM', cards(packages))
     for p in packages:
         guides = [a for a in data['articles'] if a['packageId'] == p['id']]
@@ -246,7 +246,7 @@ def main():
     agent_index = ['# Nib\n', '> Flutter motion and component documentation, examples and interactive playgrounds.\n',
         'Canonical site: '+origin+'\n',
         'The text view (?view=text) works without the Flutter runtime. Markdown guides are linked below. These are reading aids, not a separate product or a claim of protocol compatibility.\n',
-        'NibMotion and NibComponents are published packages. Some examples use local candidate features; keep each guide’s release and platform limitations. NibGenUI remains an unpublished A2UI v0.9.1 subset.\n', '## Pages\n']
+        'NibMotion and NibComponents are published packages. Check each guide’s release and platform limitations. NibGenUI remains an unpublished A2UI v0.9.1 subset.\n', '## Pages\n']
     full = []
     for page in pages:
         route = page['route']

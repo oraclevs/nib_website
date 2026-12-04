@@ -8,7 +8,7 @@ is the retired Next.js source; do not deploy it.
 ## Edit a Motion guide once
 
 NibMotion owns the technical guides in
-[`doc/guides/`](https://github.com/oraclevs/nib_motion/tree/0fd0d95ed65e9cf1dc70778e4878cc3cceeeded7/doc/guides).
+[`doc/guides/`](https://github.com/oraclevs/nib_motion/tree/d75545cf94efe29760cda4e09984d9b250b0de6b/doc/guides).
 Its `doc/website.json` lists all 35 guides, the documentation channel, supported
 package version and runtime commit. The website-owned
 [`tool/motion_docs_routes.json`](../tool/motion_docs_routes.json) maps these files
@@ -34,16 +34,14 @@ full SHA and individual source hashes. Search uses the generated guide bodies.
 
 ## Version policy
 
-The Motion guides target nib_motion **0.4.0** on Flutter 3.50. An unverified
-archive uses the `next` source channel; production rejects that channel. The
-channel is provenance metadata, not wording in the guides. Once the pub.dev
-archive is verified, record its SHA-256 and switch the source to `stable`.
+The Motion guides target published nib_motion **0.4.0** on Flutter 3.50. The
+pub.dev archive is verified against the release contract, and the canonical
+source channel is `stable`. Production rejects the `next` source channel.
 
-`tool/motion_release_contract.json` pins the 0.4.0 runtime commit and SHA-256
-hashes of all 113 implementation files. Its archive hash remains empty until
-the pub.dev archive is verified. A version string alone cannot update stable
-docs. Preview and consumer checks must pass before production; the production
-build also requires a verified archive hash.
+`tool/motion_release_contract.json` pins the 0.4.0 runtime commit, SHA-256
+hashes of all 113 implementation files, and the verified pub.dev archive hash.
+A version string alone cannot update stable docs. Preview and consumer checks
+must pass before production.
 
 ## One delivery workflow
 
@@ -74,8 +72,8 @@ preview deployment is separate evidence, not a claim that hosted deployment ran.
 
 When ready:
 
-1. Review and merge the website PR. Review the final Motion candidate SHA
-   separately; the production source must contain the canonical manifest.
+1. Review and merge the website PR. Confirm that its Motion source SHA is the
+   stable canonical commit and its archive hash matches the published package.
 2. Add a **read-only deploy key** to the private `oraclevs/nib_genui` repository.
    Save its private key as `NIB_GENUI_DEPLOY_KEY` in nib_website's `trusted-build`
    environment. No cross-repository write token is needed.
@@ -103,8 +101,8 @@ sibling sources under one parent directory:
 | Directory | Pinned revision |
 | --- | --- |
 | `WebsiteEmberLiving` | The website revision under review |
-| `MotionNib/motion` | `bdfb1b5ac381bc8e9adb81ab04dab345438416c5` (0.4.0 runtime) |
-| `ComponetsNib/nib_components` | `a0fa3dec10cbcb6c244877b1808b68d7535bd18d` (0.3.0 source) |
+| `MotionNib/motion` | `496bbe06b1646bcf610b2862f1179f377947f91d` (published 0.4.0 tag) |
+| `ComponetsNib/nib_components` | `139c67c2bd71bc02312f03273e3af5db1afd3ea6` (0.3.0 tag) |
 | `GenUINib` (private, unpublished) | `806f29d8aa02d076765866145a304beaab09d26f` |
 
 From the website checkout, with Flutter and Dart on PATH:

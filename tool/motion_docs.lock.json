@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "repository": "oraclevs/nib_motion",
-  "commit": "0fd0d95ed65e9cf1dc70778e4878cc3cceeeded7",
+  "commit": "d75545cf94efe29760cda4e09984d9b250b0de6b",
   "package_version": "0.4.0",
-  "channel": "next",
+  "channel": "stable",
   "runtime_commit": "bdfb1b5ac381bc8e9adb81ab04dab345438416c5",
   "files": {
-    "doc/website.json": "21a30aae75e88952ad0d1945180965193b3c1cddb05cfe046372926c519683af",
+    "doc/website.json": "0f9176e807a83c1cc3d8aac0436424b3b018cb5e3ac27718cc4f487d58835fbf",
     "doc/guides/introduction.md": "8f909db99517897f9c11dfd17ddb99d8b5d0ecc10ff3a253a61b02b085f969a3",
     "doc/guides/installation.md": "4919ec3cbec852e3fc4fa6b9c1042808a37320ff6f90f1d35afc59b0d0d2e05b",
     "doc/guides/getting-started.md": "f6668ddbaf5e7d70a84f342cec0f6ce574a8b31e424fbc49e8e4b0d80669dfd7",
@@ -36,13 +36,13 @@
     "doc/guides/presets.md": "399c5174e8de48e692e3a3b24577714a2d42d3a648ae56c560a0402c649a3375",
     "doc/guides/motion-lists.md": "7fced2f54c240904feae5165b8cd5e5f382d0d2010cebacd0e7fa3abd5ed3054",
     "doc/guides/viewport-motion.md": "096f2ec0fdd230a5857a6b78b0cccac93e8045757da21e310345b3d6afd03bd3",
-    "doc/guides/drag-and-drop.md": "72b1b3d8c55f65b17b0cdfb63eb8f6851c2c3acdcd9c3235af46d70cb415b4f3",
+    "doc/guides/drag-and-drop.md": "5d9dfbcb0c8e067fcc00466be8d58098a6340f998055e263f325a36f32649aa8",
     "doc/guides/animation-sequences.md": "2a0fcabf30d9858aed217c28aae1bfb9fd2910512c7145198a9792a726202957",
     "doc/guides/routes.md": "9c2b6360f9753f9249740fa0bd6e50c77be1b69fa6de10286246a4a21d33b484",
     "doc/guides/water.md": "2dd02f23acd8ac2a12b4b295df59a553caf5378fcf39f9680cfdda7a9fa0768c",
     "doc/guides/debugging.md": "28e268f25d16a71ff7b8509e68a7c17c0fb4a8d307e70843b506bda100bef745",
     "doc/guides/migration.md": "ce0967fb1c1d26ea486e5f35d3d977b6002bd1a6e58ccaa587b3c848889f9918"
   },
-  "content_sha256": "635fb80ce47b41df1dc8b695bc5bcc0d857a33eb57f1b40f656e07408db0e001",
-  "edit_ref": "fix/queue-gesture-arena-2026-11-28"
+  "content_sha256": "46b3328646d3a88acc7a3713339aa2eb2dbe94fd6b7a1760ef26b0ca1dbe204e",
+  "edit_ref": "main"
 }

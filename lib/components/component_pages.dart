@@ -1310,7 +1310,7 @@ class _ComponentGuidePageState extends State<ComponentGuidePage> {
               const SizedBox(height: 16),
               Text(
                 widget.guide.composition
-                    ? 'Local Motion 0.4.0 / Components 0.3.0 composition.'
+                    ? 'Motion 0.4.0 / Components 0.3.0 composition.'
                     : 'Source: nib_components 0.3.0.',
                 style: const TextStyle(color: Ember.muted, fontSize: 11),
               ),
