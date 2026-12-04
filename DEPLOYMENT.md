@@ -55,19 +55,18 @@ The verified live domain is `www.nibmotion.xyz`. The bare domain had no address 
 
 ## Rollback
 
-The November 3 production deployment is `dpl_5jiSv3LcwzQbzavB1t5Dy2RTGoaj`.
-Its immediately preceding production deployment was
-`dpl_6DES9YBHeZkX6LmZC6nUAozcdmWg`. See
-[the publication record](docs/PRODUCTION_DEPLOYMENT_2026-11-03.md).
+The December 4 production deployment is `dpl_7zAcW3L2TAHtepw74BsepWYB2Ay7`.
+Its preceding production deployment was `dpl_5jiSv3LcwzQbzavB1t5Dy2RTGoaj`.
+See [the release record](docs/PRODUCTION_DEPLOYMENT_2026-12-04.md).
 
 If the maintainer chooses to restore the preceding site:
 
 ```bash
-vercel rollback dpl_6DES9YBHeZkX6LmZC6nUAozcdmWg --yes --scope team_uLkGKaENnuPQXup2m6SleSHd
+vercel rollback dpl_5jiSv3LcwzQbzavB1t5Dy2RTGoaj --yes --scope team_uLkGKaENnuPQXup2m6SleSHd
 ```
 
-This is a rollback recipe; it was not executed. Current deployment IDs and artifact hashes are recorded in `docs/evidence/2026-10-28-deploy/` and `docs/DEPLOYMENT_REPORT.md`.
+This is a rollback recipe; it was not executed. Earlier deployment evidence is in `docs/evidence/2026-10-28-deploy/` and `docs/DEPLOYMENT_REPORT.md`.
 
 ## Automated documentation delivery
 
-See [DOCS_SYNC.md](docs/DOCS_SYNC.md) for the single GitHub Actions workflow, canonical Markdown ownership, source locks and credential activation. The known-working production deployment above stays unchanged while sync previews are reviewed. Hosted deployment is prepared but credentials remain pending.
+See [DOCS_SYNC.md](docs/DOCS_SYNC.md) for the single GitHub Actions workflow, canonical Markdown ownership, source locks and credential activation. The December 4 site was built and deployed locally. Hosted deployment credentials remain pending.
